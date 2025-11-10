@@ -12,7 +12,7 @@ csv_file = "ghi_with_regressors.csv"
 model_file = "trained_prophet_model.pkl"
 
 # ---- STEP 1: Load Data ----
-print("📂 Loading dataset...")
+print(" Loading dataset...")
 df = pd.read_csv(csv_file)
 
 # Check basic info
@@ -46,7 +46,7 @@ model.add_regressor("temperature")
 model.add_regressor("humidity")
 
 # ---- STEP 5: Train the Model ----
-print("🚀 Training Prophet model...")
+print(" Training Prophet model...")
 model.fit(train_df)
 
 # ---- STEP 6: Make Future DataFrame ----
@@ -66,6 +66,7 @@ rmse = np.sqrt(mean_squared_error(y_true, y_pred))
 print(f"\n📊 Model Performance:")
 print(f"MAE  = {mae:.2f}")
 print(f"RMSE = {rmse:.2f}")
+print(f"Error = {rmse/np.mean(y_true)*100:.2f}% of mean GHI")
 
 # ---- STEP 9: Plot Forecast vs Actual ----
 plt.figure(figsize=(10, 6))
@@ -81,4 +82,8 @@ plt.show()
 
 # ---- STEP 10: Save the Trained Model ----
 joblib.dump(model, model_file)
-print(f"✅ Model saved to {model_file}")
+print(f" Model saved to {model_file}")
+
+
+#Once we add real LDR data (irradiance_proxy) as a live regressor, accuracy will improve further
+# because that will represent local light intensity variations in real time.
