@@ -1,0 +1,41 @@
+| Step | Description                                        |
+| ---- | -------------------------------------------------- |
+| 1    | Loads your CSV and converts `ds` to datetime       |
+| 2    | Keeps only Prophet-required + regressor columns    |
+| 3    | Splits 80% for training, 20% for validation        |
+| 4    | Initializes Prophet with seasonal patterns         |
+| 5    | Trains on past data using temperature & humidity   |
+| 6–7  | Predicts for test period                           |
+| 8    | Evaluates using MAE (Mean Absolute Error) and RMSE |
+| 9    | Plots actual vs predicted GHI                      |
+| 10   | Saves model for live prediction script             |
+
+##
+Metrics:
+MAE (Mean Absolute Error) = 3.23
+RMSE (Root Mean Squared Error) = 4.04
+
+##
+Given that your target variable (y) — the daily GHI — typically ranges between 5 to 25 Wh/m² (based on your plot),
+these errors mean your model is off by about 15–20% on average.
+That’s quite acceptable for a first pass of a weather-dependent time-series model trained only on temperature and humidity (without irradiance_proxy yet).
+
+##
+
+You are predicting irradiance (which depends on cloud cover) — a variable with natural day-to-day randomness.
+Getting an RMSE around 4 on a 0–25 scale means the model’s baseline understanding is solid.
+
+Prophet’s default setup already captured seasonal and trend patterns.
+
+Once we add real LDR data (irradiance_proxy) as a live regressor, accuracy will improve further because that will represent local light intensity variations in real time.
+
+##
+Your Prophet model is:
+
+Accurately tracking GHI trends ✅
+
+Numerically within acceptable forecast error ✅
+
+Ready for live integration with sensor data ⚙️
+
+So — yes, this model can now be confidently presented as the “Intelligent Core” of your IoT system.
