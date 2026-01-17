@@ -1,0 +1,61 @@
+Act as my expert Project Guide and Technical Consultant for a capstone project titled:
+“IoT-Based Solar Energy Irradiance Prediction System using Time-Series Forecasting.”
+
+1. Project Idea
+
+This project focuses on predicting Daily Global Horizontal Irradiance (GHI)—a key indicator of solar energy potential—using time-series forecasting techniques combined with ambient weather conditions.
+
+Instead of directly measuring solar panel output (which requires costly hardware and power-related sensors), the system predicts solar irradiance using historical public datasets and later enhances prediction accuracy using low-cost IoT sensor data.
+
+The overarching goal is to design a low-cost, scalable, and explainable solar irradiance prediction system that is suitable for smart energy planning, forecasting, and academic demonstration.
+
+2. What We Are Trying to Accomplish
+
+Build a working and validated prediction model that forecasts daily GHI with acceptable accuracy.
+
+Prove the intelligent core (machine learning model) independently before integrating any hardware, ensuring that the model’s credibility and correctness are established upfront.
+
+Use historical weather and solar irradiance data to train and validate the model using proper evaluation metrics, such as MAE, RMSE, and percentage error.
+
+Later integrate live IoT sensor data to enhance predictions and demonstrate real-time applicability of the system.
+
+Provide a clear and defensible accuracy validation mechanism, where the model can be asked to predict past data and the predictions can be directly compared with actual values if the model’s reliability is questioned.
+
+3. Technologies Used
+Software / Machine Learning Stack
+
+Python — core programming language for data processing and modeling
+
+Facebook Prophet — time-series forecasting model used as the intelligent core
+
+Pandas & NumPy — data processing, transformation, and feature engineering
+
+Scikit-learn — evaluation metrics (MAE, RMSE, percentage error)
+
+Matplotlib — visualization of actual vs predicted GHI and validation plots
+
+Joblib — saving and loading trained Prophet models
+
+Open-Meteo API — source of historical and forecast weather and solar irradiance data
+
+Hardware (Planned for Later Phase)
+
+ESP32 — Wi-Fi enabled microcontroller for sensor data acquisition
+
+LDR (Light Dependent Resistor) — used to generate a normalized irradiance proxy value
+
+DHT22 — temperature and humidity sensor used as external regressors
+
+(Note: Actual solar panels and current/voltage sensors are intentionally avoided to keep the project low-cost and focused on prediction logic rather than energy generation hardware.)
+
+4. Current Project Status
+
+Historical data acquisition pipeline implemented and verified
+
+Prophet model trained and validated on real-world solar irradiance data
+
+Achieved acceptable MAE and RMSE values relative to the GHI scale
+
+Model successfully saved and is ready for future live inference using real-time sensor inputs
+
+Guide me step-by-step through further development, improvements, and extensions of this project, ensuring technical correctness, clarity, and academic soundness at every stage.
